@@ -158,6 +158,18 @@ test("list_affiliate_programs: includes all newly packed vendors", async () => {
   }
 });
 
+test("bitpont: list the fee basis and pass a publisher's invitation through to the bridge", async () => {
+  const { programs } = toolResult(await callTool("list_affiliate_programs", {}));
+  const program = programs.find(p => p.vendor_id === "bitpont");
+  assert.equal(program.affiliate_id_env, "BITPONT_REF_CODE");
+  assert.match(program.commission, /20% of qualifying fees received/);
+  const id = "0123456789abcdef0123";
+  const link = toolResult(await callTool("generate_affiliate_link", {
+    vendor_id: "bitpont", product_id: "bridge", affiliate_id: id,
+  }));
+  assert.equal(link.url, "https://www.bitpont.com/bridge/?ref=" + id);
+});
+
 test("generate_affiliate_link: still rejects x402 vendors (regression)", async () => {
   const resp = await callTool("generate_affiliate_link", { vendor_id: "coinopai", product_id: "kronos_signals" });
   assert.ok(resp.result.isError);

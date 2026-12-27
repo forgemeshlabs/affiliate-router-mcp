@@ -116,6 +116,36 @@
       ]
     },
 
+    "bitpont": {
+      "id": "bitpont",
+      "name": "Bitpont",
+      "description": "Hosted crypto swap and bridge quotes. Use the ref value from your Bitpont invitation as BITPONT_REF_CODE. Check eligibility at https://www.bitpont.com/referrals/.",
+      "website": "https://www.bitpont.com/referrals/",
+      "categories": ["crypto", "swap", "bridge", "solana"],
+      "affiliate_system": "referral_link",
+      "affiliate_config": {
+        "tracking_param": "ref",
+        "affiliate_id_env": "BITPONT_REF_CODE",
+        "commission_note": "20% of qualifying fees received by Bitpont after the invited wallet accepts. Trade volume and quotes do not earn rewards.",
+        "disclosure": "The inviter may earn a share of eligible fees if you accept the invitation and link your wallet. Review the quote and fees before signing."
+      },
+      "products": [
+        {
+          "id": "swap",
+          "name": "Bitpont Swap",
+          "description": "Compare swap quotes. Eligible finalized Jupiter swaps on Solana qualify when Bitpont receives the fee.",
+          "landing_url": "https://www.bitpont.com/swap/",
+          "affiliate_eligible": true
+        },
+        {
+          "id": "bridge",
+          "name": "Bitpont Bridge",
+          "description": "Compare cross-chain quotes. Only supported direct deBridge orders from Solana with standard SPL tokens qualify after manual fee verification.",
+          "landing_url": "https://www.bitpont.com/bridge/",
+          "affiliate_eligible": true
+        }
+      ]
+    },
     "ledger": {
       "id": "ledger",
       "name": "Ledger",

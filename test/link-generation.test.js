@@ -32,6 +32,21 @@ function generate(vendorId, productId, affiliateId, extraParams) {
   return linkAdapter.generateLink(p, config, affiliateId, extraParams);
 }
 
+for (const id of ["swap", "bridge"]) {
+  test(`bitpont: ${id} is untracked until the caller supplies an invitation`, () => {
+    const url = `https://www.bitpont.com/${id}/`;
+    const plain = generate("bitpont", id, null);
+    assert.equal(plain.url, url);
+    assert.equal(plain.affiliate_applied, false);
+
+    const code = "0123456789abcdef0123";
+    const tracked = generate("bitpont", id, code);
+    assert.equal(tracked.url, url + "?ref=" + code);
+    assert.equal(tracked.affiliate_applied, true);
+    assert.match(tracked.disclosure, /eligible fees/);
+  });
+}
+
 // ── ForgeMesh /go/ redirects — {vin} template substitution ────────────────
 
 test("epicvin: applies vin as a query param when provided", () => {
